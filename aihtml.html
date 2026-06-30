@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MARMELAD</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-primary: #08080e;
+            --bg-secondary: #11111f;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #262642;
+            --border-color: #2a2a4a;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0c0;
+            --text-muted: #6a6a8a;
+            --accent-red: #e63946;
+            --accent-gold: #f4a261;
+            --accent-cyan: #4cc9f0;
+            --accent-purple: #7b2cbf;
+            --radius: 12px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.7);
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-red); border-radius: 8px; }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 8px; }
+        .gap-3 { gap: 12px; }
+        .gap-4 { gap: 16px; }
+        .gap-6 { gap: 24px; }
+        .flex-wrap { flex-wrap: wrap; }
+        .w-full { width: 100%; }
+        .relative { position: relative; }
+        .hidden { display: none !important; }
+        .text-muted { color: var(--text-muted); }
+        .text-center { text-align: center; }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-red), #c1121f);
+            color: #fff;
+            border: none;
+        }
+        .btn-primary:hover { background: linear-gradient(135deg, #ff4757, #d90429); box-shadow: 0 8px 30px rgba(230,57,70,0.35); }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--accent-gold), #e76f51);
+            color: #fff;
+            border: none;
+        }
+        .btn-gold:hover { box-shadow: 0 8px 30px rgba(244,162,97,0.35); }
+        .btn-cyan {
+            background: linear-gradient(135deg, var(--accent-cyan), #3a86ff);
+            color: #fff;
+            border: none;
+        }
+        .btn-cyan:hover { box-shadow: 0 8px 30px rgba(76,201,240,0.35); }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover { border-color: var(--accent-red); background: rgba(230,57,70,0.08); }
+        .btn-sm { padding: 6px 14px; font-size: 12px; }
+        .btn-lg { padding: 14px 36px; font-size: 16px; }
+        .btn-block { width: 100%; }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            background: rgba(17,17,31,0.92);
+        }
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .logo span {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .api-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            padding: 4px 14px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+        .api-status .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2ed573;
+            animation: pulse-dot 2s infinite;
+        }
+        .api-status .dot.error { background: var(--accent-red); animation: none; }
+        @keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+        /* ===== ACCOUNT DROPDOWN ===== */
+        .account-dropdown { position: relative; }
+        .account-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 6px 10px;
+            border-radius: 50px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .account-btn:hover { border-color: var(--accent-red); }
+        .account-btn .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: #fff;
+        }
+        .account-btn .arrow { font-size: 12px; transition: var(--transition); }
+        .account-dropdown.open .arrow { transform: rotate(180deg); }
+        .account-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 8px 0;
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 200;
+            animation: slideUp 0.25s ease;
+        }
+        .account-dropdown.open .account-menu { display: block; }
+        .account-menu .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+        .account-menu .menu-item:hover { background: var(--bg-card); color: var(--text-primary); }
+        .account-menu .menu-item.danger { color: var(--accent-red); }
+        .account-menu .menu-item.danger:hover { background: rgba(230,57,70,0.1); }
+        .account-menu .menu-divider { height: 1px; background: var(--border-color); margin: 4px 12px; }
+        .account-menu .user-info {
+            padding: 10px 20px 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 4px;
+        }
+        .account-menu .user-info strong { color: var(--text-primary); }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            max-width: 440px;
+            width: 100%;
+            padding: 36px 32px;
+            box-shadow: var(--shadow);
+            animation: slideUp 0.35s ease;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .modal-close:hover { color: var(--text-primary); transform: rotate(90deg); }
+        .modal h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .modal p { color: var(--text-secondary); margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus { border-color: var(--accent-red); box-shadow: 0 0 0 3px rgba(230,57,70,0.12); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-status { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 14px; display: none; }
+        .form-status.success { display: block; background: rgba(46,213,115,0.12); border: 1px solid #2ed573; color: #2ed573; }
+        .form-status.error { display: block; background: rgba(230,57,70,0.12); border: 1px solid var(--accent-red); color: var(--accent-red); }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 4px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+        }
+        .tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+        .tab-btn.active { background: var(--bg-card); color: var(--text-primary); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .tab-btn.active.tab-video { border-bottom: 2px solid var(--accent-red); }
+        .tab-btn.active.tab-photo { border-bottom: 2px solid var(--accent-cyan); }
+        .tab-btn.active.tab-voice { border-bottom: 2px solid var(--accent-gold); }
+        .tab-btn.active.tab-chat { border-bottom: 2px solid var(--accent-purple); }
+        .tab-btn.active.tab-roles { border-bottom: 2px solid var(--accent-gold); }
+
+        .tab-content { display: none; animation: fadeIn 0.35s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes slideUp { from { opacity:0; transform:translateY(20px) scale(0.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+        /* ===== GENERATION CARDS ===== */
+        .gen-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        .gen-card:hover { border-color: rgba(255,255,255,0.06); }
+        .gen-card .gen-label { font-size: 14px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+        .gen-card textarea, .gen-card input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+            resize: vertical;
+            font-family: inherit;
+        }
+        .gen-card textarea { min-height: 80px; }
+        .gen-card textarea:focus, .gen-card input:focus { border-color: var(--accent-red); box-shadow: 0 0 0 3px rgba(230,57,70,0.08); }
+        .gen-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 14px 0;
+        }
+        .gen-options label { font-size: 13px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
+        .gen-options select, .gen-options input[type="number"] {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+        }
+        .gen-options select:focus, .gen-options input:focus { border-color: var(--accent-red); }
+
+        .gen-result {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .gen-result .result-placeholder { color: var(--text-muted); font-size: 14px; }
+        .gen-result img { max-width: 100%; max-height: 380px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .gen-result audio { width: 100%; border-radius: 8px; }
+        .gen-result .result-text { color: var(--text-primary); font-size: 15px; line-height: 1.8; white-space: pre-wrap; width: 100%; }
+        .gen-result .canvas-container { width: 100%; text-align: center; }
+        .gen-result .canvas-container canvas { max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color); }
+        .gen-result .video-container { width: 100%; text-align: center; }
+        .gen-result .video-container canvas { max-width: 100%; border-radius: 8px; border: 1px solid var(--border-color); }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-red);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== ROLES TAB ===== */
+        .roles-tab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 16px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        .role-card:hover { transform: translateY(-3px); border-color: var(--accent-red); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+        .role-card.active { border-color: var(--accent-red); background: var(--bg-card-hover); box-shadow: 0 0 30px rgba(230,57,70,0.08); }
+        .role-card .role-icon { font-size: 30px; display: block; margin-bottom: 6px; }
+        .role-card .role-name { font-weight: 600; font-size: 14px; }
+        .role-card .role-count { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+        .subroles-tab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .subrole-chip {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .subrole-chip:hover { border-color: var(--accent-gold); background: var(--bg-card-hover); }
+        .subrole-chip.active { border-color: var(--accent-gold); background: rgba(244,162,97,0.12); box-shadow: 0 0 20px rgba(244,162,97,0.06); }
+        .subrole-chip .sub-icon { font-size: 20px; display: block; margin-bottom: 3px; }
+
+        .selected-role-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .selected-role-display .label { font-size: 13px; color: var(--text-muted); }
+        .selected-role-display .value { font-weight: 600; color: var(--accent-gold); }
+        .selected-role-display .done-btn {
+            margin-left: auto;
+            padding: 4px 18px;
+            font-size: 13px;
+            border-radius: 6px;
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .selected-role-display .done-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(244,162,97,0.3); }
+        .selected-role-display .done-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; }
+
+        /* ===== CHAT ===== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 460px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-message {
+            max-width: 85%;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            word-break: break-word;
+            position: relative;
+        }
+        .chat-message:hover .msg-actions {
+            opacity: 1;
+        }
+        .chat-message.user { align-self: flex-end; background: var(--accent-red); color: #fff; border-bottom-right-radius: 4px; }
+        .chat-message.assistant { align-self: flex-start; background: var(--bg-card); border: 1px solid var(--border-color); border-bottom-left-radius: 4px; }
+        .chat-message .msg-time { font-size: 10px; opacity: 0.6; display: block; margin-top: 4px; }
+        .chat-message .file-attachment { display: block; margin: 6px 0; padding: 8px 12px; background: var(--bg-secondary); border-radius: 6px; border: 1px solid var(--border-color); font-size: 13px; color: var(--text-secondary); }
+        .chat-message .file-attachment a { color: var(--accent-cyan); text-decoration: none; }
+        .chat-message .file-attachment a:hover { text-decoration: underline; }
+        .chat-message .msg-actions {
+            position: absolute;
+            top: 4px;
+            right: 8px;
+            display: flex;
+            gap: 6px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .chat-message .msg-actions button {
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .chat-message .msg-actions button:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+        .chat-input-row .chat-input-group { flex: 1; display: flex; gap: 8px; min-width: 200px; }
+        .chat-input-row input[type="text"] {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            min-width: 120px;
+        }
+        .chat-input-row input[type="text"]:focus { border-color: var(--accent-cyan); }
+        .chat-input-row .file-input-wrap { position: relative; display: inline-flex; align-items: center; }
+        .chat-input-row .file-input-wrap input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+        .chat-input-row .file-input-wrap .file-btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+            line-height: 1;
+        }
+        .chat-input-row .file-input-wrap .file-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+        .chat-input-row .chat-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .chat-input-row .chat-actions .fullscreen-btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+            line-height: 1;
+        }
+        .chat-input-row .chat-actions .fullscreen-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-purple); }
+
+        .voice-gender-toggle {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .voice-gender-toggle .gender-btn {
+            padding: 6px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .voice-gender-toggle .gender-btn.active { border-color: var(--accent-gold); background: rgba(244,162,97,0.12); color: var(--text-primary); }
+
+        /* ===== FULLSCREEN CHAT OVERLAY ===== */
+        .fullscreen-chat-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: var(--bg-primary);
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+        .fullscreen-chat-overlay.active { display: flex; }
+        .fullscreen-chat-overlay .fs-header {
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .fullscreen-chat-overlay .fs-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .fullscreen-chat-overlay .fs-header .fs-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .fullscreen-chat-overlay .fs-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .fullscreen-chat-overlay .fs-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .fullscreen-chat-overlay .fs-messages .chat-message {
+            max-width: 80%;
+        }
+        .fullscreen-chat-overlay .fs-input {
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .fullscreen-chat-overlay .fs-input input[type="text"] {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 15px;
+            outline: none;
+            min-width: 200px;
+        }
+        .fullscreen-chat-overlay .fs-input input[type="text"]:focus { border-color: var(--accent-cyan); }
+        .fullscreen-chat-overlay .fs-input .fs-file-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .fullscreen-chat-overlay .fs-input .fs-file-wrap input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+        }
+        .fullscreen-chat-overlay .fs-input .fs-file-wrap .file-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+            line-height: 1;
+        }
+        .fullscreen-chat-overlay .fs-input .fs-file-wrap .file-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+
+        .model-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0 16px;
+            flex-wrap: wrap;
+        }
+        .model-selector label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .model-selector select {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 200px;
+        }
+        .model-selector select:focus { border-color: var(--accent-cyan); }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            padding: 12px 18px;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            animation: slideUp 0.35s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toast-success { border-left: 4px solid #2ed573; }
+        .toast-error { border-left: 4px solid var(--accent-red); }
+        .toast-info { border-left: 4px solid var(--accent-cyan); }
+        .toast .toast-icon { font-size: 18px; }
+        .toast .toast-msg { flex: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header .container { flex-direction: column; align-items: stretch; gap: 8px; }
+            .header-actions { justify-content: space-between; }
+            .roles-tab-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+            .subroles-tab-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+            .gen-options { grid-template-columns: 1fr; }
+            .modal { padding: 24px 18px; }
+            .form-row { grid-template-columns: 1fr; }
+            .tab-btn { padding: 8px 14px; font-size: 13px; min-width: 60px; }
+            .gen-card { padding: 16px; }
+            .chat-container { height: 360px; }
+            .selected-role-display .done-btn { margin-left: 0; width: 100%; }
+            .account-menu { right: -10px; min-width: 180px; }
+            .chat-input-row .chat-input-group { flex-wrap: wrap; }
+            .model-selector select { min-width: 150px; }
+            .fullscreen-chat-overlay .fs-input { flex-direction: column; }
+            .fullscreen-chat-overlay .fs-input .fs-input-group { width: 100%; }
+        }
+        @media (max-width: 480px) {
+            .roles-tab-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+            .role-card { padding: 12px 8px; }
+            .role-card .role-icon { font-size: 24px; }
+            .subroles-tab-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+            .logo { font-size: 20px; }
+            .logo-icon { width: 32px; height: 32px; font-size: 14px; }
+            .chat-container { height: 300px; }
+            .model-selector select { min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2>🔴 MARMELAD</h2>
+            <p id="modalSubtext">Создайте аккаунт, чтобы получить доступ ко всем функциям</p>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="regUsername" placeholder="Введите имя" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="regEmail" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" id="regPassword" placeholder="••••••••" required minlength="4">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Создать аккаунт</button>
+                <div class="form-status" id="formStatus"></div>
+                <p style="margin-top:14px; font-size:13px; color:var(--text-muted); text-align:center;">
+                    Уже есть аккаунт? <a href="#" id="loginToggle">Войти</a>
+                </p>
+            </form>
+            <form id="loginForm" style="display:none;">
+                <div class="form-group">
+                    <label>Имя пользователя</label>
+                    <input type="text" id="loginUsername" placeholder="Введите имя" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-gold btn-block btn-lg">Войти</button>
+                <div class="form-status" id="loginStatus"></div>
+                <p style="margin-top:14px; font-size:13px; color:var(--text-muted); text-align:center;">
+                    Нет аккаунта? <a href="#" id="registerToggle">Зарегистрироваться</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FULLSCREEN CHAT OVERLAY ===== -->
+    <div class="fullscreen-chat-overlay" id="fullscreenChat">
+        <div class="fs-header">
+            <h2>💬 Чат на весь экран</h2>
+            <div class="fs-actions">
+                <button class="btn btn-sm btn-outline" id="fsDownloadBtn">📥 Скачать всё</button>
+                <button class="btn btn-sm btn-outline" id="fsCloseBtn">✕ Закрыть</button>
+            </div>
+        </div>
+        <div class="fs-body">
+            <div class="fs-messages" id="fsMessages">
+                <!-- сообщения будут скопированы из основного чата -->
+            </div>
+            <div class="fs-input">
+                <div class="fs-input-group" style="flex:1; display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="fsChatInput" placeholder="Напишите сообщение..." style="flex:1; min-width:150px;" />
+                    <div class="fs-file-wrap">
+                        <button class="file-btn" title="Прикрепить файл">📎</button>
+                        <input type="file" id="fsFileInput" multiple />
+                    </div>
+                </div>
+                <button class="btn btn-cyan" id="fsSendBtn">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">M</div>
+                <span>MARMELAD</span>
+            </div>
+            <div class="header-actions">
+                <div class="api-status">
+                    <span class="dot" id="apiDot"></span>
+                    <span id="apiStatusText">API: Проверка...</span>
+                </div>
+                <div class="account-dropdown" id="accountDropdown">
+                    <button class="account-btn" id="accountBtn">
+                        <span class="avatar" id="accAvatar">M</span>
+                        <span id="accName">Аккаунт</span>
+                        <span class="arrow">▾</span>
+                    </button>
+                    <div class="account-menu" id="accountMenu">
+                        <div class="user-info" id="accUserInfo">
+                            <strong id="accMenuName">Гость</strong><br>
+                            <span id="accMenuEmail">не авторизован</span>
+                        </div>
+                        <div class="menu-divider"></div>
+                        <button class="menu-item" id="accRegisterBtn">📝 Регистрация</button>
+                        <button class="menu-item" id="accProfileBtn">👤 Профиль</button>
+                        <button class="menu-item danger" id="accLogoutBtn">🚪 Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main-content">
+        <div class="container">
+
+            <div id="welcomeSection">
+                <h1 class="section-title">🔥 MARMELAD</h1>
+                <p class="section-subtitle">Выберите роль, настройте персонажа и генерируйте контент с помощью ИИ</p>
+            </div>
+
+            <!-- Selected Role Display -->
+            <div class="selected-role-display" id="selectedRoleDisplay">
+                <span class="label">🎭 Роль:</span>
+                <span class="value" id="selectedRoleValue">—</span>
+                <span class="label" id="selectedSubroleLabel" style="display:none;">→</span>
+                <span class="value" id="selectedSubroleValue" style="display:none;"></span>
+                <button class="done-btn" id="doneRoleBtn" disabled>✅ Готово</button>
+            </div>
+
+            <!-- ===== TABS ===== -->
+            <div class="tabs">
+                <button class="tab-btn tab-video active" data-tab="video">🎬 Видео</button>
+                <button class="tab-btn tab-photo" data-tab="photo">🖼️ Фото</button>
+                <button class="tab-btn tab-voice" data-tab="voice">🎙️ Голос</button>
+                <button class="tab-btn tab-chat" data-tab="chat">💬 Чат</button>
+                <button class="tab-btn tab-roles" data-tab="roles">👥 Роли</button>
+            </div>
+
+            <!-- ===== MODEL SELECTOR ===== -->
+            <div class="model-selector">
+                <label for="modelSelect">🧠 Модель ИИ:</label>
+                <select id="modelSelect">
+                    <option value="openai/gpt-4o">GPT-4o</option>
+                    <option value="openai/gpt-4-turbo">GPT-4 Turbo</option>
+                    <option value="openai/gpt-3.5-turbo" selected>GPT-3.5 Turbo</option>
+                    <option value="anthropic/claude-3.5-sonnet">Claude 3.5 Sonnet</option>
+                    <option value="anthropic/claude-3-opus">Claude 3 Opus</option>
+                    <option value="google/gemini-2.0-flash-exp">Gemini 2.0 Flash</option>
+                    <option value="meta-llama/llama-3.1-70b-instruct">Llama 3.1 70B</option>
+                    <option value="mistralai/mistral-7b-instruct">Mistral 7B</option>
+                    <option value="cohere/command-r-plus">Cohere Command R+</option>
+                    <option value="deepseek/deepseek-chat">DeepSeek Chat</option>
+                </select>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="tab-content active" id="tabVideo">
+                <div class="gen-card">
+                    <div class="gen-label">🎬 Описание видео</div>
+                    <textarea id="videoPrompt" placeholder="Например: гопник танцует на фоне заката"></textarea>
+                    <div class="gen-options">
+                        <label>Длительность
+                            <select id="videoDuration">
+                                <option value="5">5 сек</option>
+                                <option value="10" selected>10 сек</option>
+                                <option value="15">15 сек</option>
+                                <option value="30">30 сек</option>
+                            </select>
+                        </label>
+                        <label>Стиль
+                            <select id="videoStyle">
+                                <option value="realistic">Реалистичный</option>
+                                <option value="anime">Аниме</option>
+                                <option value="cyberpunk">Киберпанк</option>
+                                <option value="cinematic">Кинематографичный</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="generateVideoBtn">🎬 Сгенерировать видео</button>
+                    <div class="gen-result" id="videoResult">
+                        <span class="result-placeholder">Видео появится здесь</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO -->
+            <div class="tab-content" id="tabPhoto">
+                <div class="gen-card">
+                    <div class="gen-label">🖼️ Описание фото</div>
+                    <textarea id="photoPrompt" placeholder="Например: портрет гопника в неоновом свете"></textarea>
+                    <div class="gen-options">
+                        <label>Разрешение
+                            <select id="photoResolution">
+                                <option value="512x512">512×512</option>
+                                <option value="768x768" selected>768×768</option>
+                                <option value="1024x1024">1024×1024</option>
+                            </select>
+                        </label>
+                        <label>Стиль
+                            <select id="photoStyle">
+                                <option value="realistic">Реалистичный</option>
+                                <option value="anime">Аниме</option>
+                                <option value="cyberpunk">Киберпанк</option>
+                                <option value="dark">Тёмный</option>
+                                <option value="vintage">Винтаж</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="btn btn-cyan btn-block" id="generatePhotoBtn">🖼️ Сгенерировать фото</button>
+                    <div class="gen-result" id="photoResult">
+                        <span class="result-placeholder">Фото появится здесь</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VOICE -->
+            <div class="tab-content" id="tabVoice">
+                <div class="gen-card">
+                    <div class="gen-label">🎙️ Текст для озвучки</div>
+                    <textarea id="voiceText" placeholder="Введите текст для генерации голоса"></textarea>
+                    <div class="voice-gender-toggle">
+                        <button class="gender-btn active" data-gender="male">🧑 Мужской</button>
+                        <button class="gender-btn" data-gender="female">👩 Женский</button>
+                    </div>
+                    <div class="gen-options">
+                        <label>Эмоция
+                            <select id="voiceEmotion">
+                                <option value="neutral">Нейтральный</option>
+                                <option value="angry">Злой</option>
+                                <option value="happy">Весёлый</option>
+                                <option value="sad">Грустный</option>
+                                <option value="serious">Серьёзный</option>
+                            </select>
+                        </label>
+                        <label>Скорость
+                            <select id="voiceSpeed">
+                                <option value="0.8">Медленно</option>
+                                <option value="1.0" selected>Нормально</option>
+                                <option value="1.2">Быстро</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="btn btn-gold btn-block" id="generateVoiceBtn">🎙️ Сгенерировать голос</button>
+                    <div class="gen-result" id="voiceResult">
+                        <span class="result-placeholder">Аудио появится здесь</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT -->
+            <div class="tab-content" id="tabChat">
+                <div class="gen-card">
+                    <div class="gen-label">💬 Чат с ИИ + файлы</div>
+                    <div class="chat-container" id="chatContainer">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message assistant">
+                                Привет! Я ИИ-помощник MARMELAD. Загружай файлы, задавай вопросы.
+                                <span class="msg-time">только что</span>
+                            </div>
+                        </div>
+                        <div class="chat-input-row">
+                            <div class="chat-input-group">
+                                <input type="text" id="chatInput" placeholder="Напишите сообщение..." />
+                                <div class="file-input-wrap">
+                                    <button class="file-btn" title="Прикрепить файл">📎</button>
+                                    <input type="file" id="fileInput" multiple />
+                                </div>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="fullscreen-btn" id="fullscreenChatBtn" title="На весь экран">⛶</button>
+                                <button class="btn btn-cyan" id="chatSendBtn">Отправить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROLES -->
+            <div class="tab-content" id="tabRoles">
+                <div class="gen-card">
+                    <div class="gen-label">👥 Выберите роль и подроль</div>
+                    <div style="margin-bottom: 12px; color: var(--text-secondary); font-size: 14px;">
+                        Нажмите на роль, затем на подроль. Нажмите «Готово», чтобы зафиксировать выбор.
+                    </div>
+                    <div class="roles-tab-grid" id="rolesGrid"></div>
+                    <div id="subrolesContainer" style="margin-top: 16px;">
+                        <div class="subroles-tab-grid" id="subrolesGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // ================================================================
+        //  CONFIG
+        // ================================================================
+        const CONFIG = {
+            apiKey: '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',
+            apiBase: 'https://openrouter.ai/api/v1',
+        };
+
+        // ================================================================
+        //  DATA — РОЛИ
+        // ================================================================
+        const ROLES_DATA = [
+            { id: 'gopnik', name: 'Гопник', icon: '🧢', subroles: [{ id: 'gopnik-britiy', name: 'Бритый', icon: '🪒' }, { id: 'gopnik-sportivniy', name: 'Спортивный', icon: '🏋️' }, { id: 'gopnik-raper', name: 'Рэпер', icon: '🎤' }, { id: 'gopnik-patsan', name: 'Пацан', icon: '👊' }] },
+            { id: 'businessman', name: 'Бизнесмен', icon: '💼', subroles: [{ id: 'biz-director', name: 'Директор', icon: '👔' }, { id: 'biz-investor', name: 'Инвестор', icon: '📈' }, { id: 'biz-startup', name: 'Стартапер', icon: '🚀' }] },
+            { id: 'hacker', name: 'Хакер', icon: '💻', subroles: [{ id: 'hacker-white', name: 'Белый', icon: '🛡️' }, { id: 'hacker-black', name: 'Чёрный', icon: '💀' }, { id: 'hacker-gray', name: 'Серый', icon: '🌫️' }] },
+            { id: 'police', name: 'Полицейский', icon: '👮', subroles: [{ id: 'police-detective', name: 'Детектив', icon: '🔍' }, { id: 'police-patrol', name: 'Патрульный', icon: '🚔' }, { id: 'police-chief', name: 'Начальник', icon: '⭐' }] },
+            { id: 'doctor', name: 'Врач', icon: '🩺', subroles: [{ id: 'doc-surgeon', name: 'Хирург', icon: '🔪' }, { id: 'doc-therapist', name: 'Терапевт', icon: '💊' }, { id: 'doc-psych', name: 'Психиатр', icon: '🧠' }] },
+            { id: 'teacher', name: 'Учитель', icon: '📚', subroles: [{ id: 'teach-math', name: 'Математик', icon: '📐' }, { id: 'teach-history', name: 'Историк', icon: '📜' }, { id: 'teach-phil', name: 'Филолог', icon: '✍️' }] },
+            { id: 'engineer', name: 'Инженер', icon: '⚙️', subroles: [{ id: 'eng-programmer', name: 'Программист', icon: '⌨️' }, { id: 'eng-builder', name: 'Строитель', icon: '🏗️' }, { id: 'eng-mechanic', name: 'Механик', icon: '🔧' }] },
+            { id: 'artist', name: 'Артист', icon: '🎭', subroles: [{ id: 'art-actor', name: 'Актёр', icon: '🎬' }, { id: 'art-singer', name: 'Певец', icon: '🎵' }, { id: 'art-dancer', name: 'Танцор', icon: '💃' }] },
+            { id: 'sportsman', name: 'Спортсмен', icon: '🏃', subroles: [{ id: 'sport-football', name: 'Футболист', icon: '⚽' }, { id: 'sport-boxer', name: 'Боксёр', icon: '🥊' }, { id: 'sport-swimmer', name: 'Пловец', icon: '🏊' }] },
+            { id: 'cook', name: 'Повар', icon: '🍳', subroles: [{ id: 'cook-chef', name: 'Шеф-повар', icon: '👨‍🍳' }, { id: 'cook-confectioner', name: 'Кондитер', icon: '🍰' }, { id: 'cook-sushi', name: 'Сушист', icon: '🍣' }] },
+            { id: 'driver', name: 'Водитель', icon: '🚗', subroles: [{ id: 'driver-taxi', name: 'Таксист', icon: '🚕' }, { id: 'driver-racer', name: 'Гонщик', icon: '🏎️' }, { id: 'driver-trucker', name: 'Дальнобойщик', icon: '🚛' }] },
+            { id: 'builder', name: 'Строитель', icon: '🏗️', subroles: [{ id: 'build-arch', name: 'Архитектор', icon: '🏛️' }, { id: 'build-foreman', name: 'Прораб', icon: '📋' }, { id: 'build-designer', name: 'Дизайнер', icon: '🎨' }] },
+            { id: 'lawyer', name: 'Юрист', icon: '⚖️', subroles: [{ id: 'law-advocate', name: 'Адвокат', icon: '📝' }, { id: 'law-judge', name: 'Судья', icon: '🔨' }, { id: 'law-notary', name: 'Нотариус', icon: '📄' }] },
+            { id: 'journalist', name: 'Журналист', icon: '📰', subroles: [{ id: 'jour-reporter', name: 'Репортёр', icon: '🎤' }, { id: 'jour-host', name: 'Ведущий', icon: '📺' }, { id: 'jour-photographer', name: 'Фотограф', icon: '📷' }] },
+            { id: 'military', name: 'Военный', icon: '🎖️', subroles: [{ id: 'mil-officer', name: 'Офицер', icon: '⭐' }, { id: 'mil-soldier', name: 'Солдат', icon: '🔫' }, { id: 'mil-scout', name: 'Разведчик', icon: '🔭' }] },
+            { id: 'sailor', name: 'Моряк', icon: '⛵', subroles: [{ id: 'sail-captain', name: 'Капитан', icon: '🧭' }, { id: 'sail-matelot', name: 'Матрос', icon: '⚓' }, { id: 'sail-fisher', name: 'Рыбак', icon: '🎣' }] },
+            { id: 'scientist', name: 'Учёный', icon: '🔬', subroles: [{ id: 'sci-phys', name: 'Физик', icon: '⚛️' }, { id: 'sci-chem', name: 'Химик', icon: '🧪' }, { id: 'sci-bio', name: 'Биолог', icon: '🧬' }] },
+            { id: 'farmer', name: 'Фермер', icon: '🌾', subroles: [{ id: 'farm-agronom', name: 'Агроном', icon: '🌱' }, { id: 'farm-gardener', name: 'Садовод', icon: '🌿' }, { id: 'farm-rancher', name: 'Животновод', icon: '🐄' }] },
+            { id: 'architect', name: 'Архитектор', icon: '🏛️', subroles: [{ id: 'arch-designer', name: 'Проектировщик', icon: '📐' }, { id: 'arch-restorer', name: 'Реставратор', icon: '🔨' }, { id: 'arch-landscape', name: 'Ландшафтный', icon: '🌳' }] },
+            { id: 'musician', name: 'Музыкант', icon: '🎸', subroles: [{ id: 'mus-guitar', name: 'Гитарист', icon: '🎸' }, { id: 'mus-drums', name: 'Барабанщик', icon: '🥁' }, { id: 'mus-piano', name: 'Пианист', icon: '🎹' }] },
+            { id: 'painter', name: 'Художник', icon: '🎨', subroles: [{ id: 'paint-painter', name: 'Живописец', icon: '🖌️' }, { id: 'paint-sculptor', name: 'Скульптор', icon: '🗿' }, { id: 'paint-graphic', name: 'График', icon: '✏️' }] },
+            { id: 'psychologist', name: 'Психолог', icon: '🧠', subroles: [{ id: 'psych-clinic', name: 'Клинический', icon: '💉' }, { id: 'psych-child', name: 'Детский', icon: '🧒' }, { id: 'psych-family', name: 'Семейный', icon: '👪' }] },
+            // === НОВЫЕ РОЛИ ===
+            { id: 'matyushino', name: 'Матершинник', icon: '🗣️', subroles: [{ id: 'matyushino-angry', name: 'Ругательный', icon: '🤬' }, { id: 'matyushino-calm', name: 'Спокойный', icon: '😌' }, { id: 'matyushino-ironic', name: 'Ироничный', icon: '🙃' }] },
+            { id: 'hater', name: 'Хейтер', icon: '😡', subroles: [{ id: 'hater-aggressive', name: 'Агрессивный', icon: '😤' }, { id: 'hater-sarcastic', name: 'Саркастичный', icon: '😏' }, { id: 'hater-troll', name: 'Тролль', icon: '🧌' }] },
+            { id: 'ordinary', name: 'Обычный', icon: '👤', subroles: [{ id: 'ordinary-neutral', name: 'Нейтральный', icon: '😐' }, { id: 'ordinary-friendly', name: 'Дружелюбный', icon: '😊' }, { id: 'ordinary-serious', name: 'Серьёзный', icon: '🧐' }] },
+        ];
+
+        // ================================================================
+        //  STATE
+        // ================================================================
+        let state = {
+            user: null,
+            isAuthenticated: false,
+            selectedRole: null,
+            selectedSubrole: null,
+            voiceGender: 'male',
+            chatHistory: [],
+            selectedModel: 'openai/gpt-3.5-turbo',
+        };
+
+        function saveStateToStorage() {
+            try {
+                const data = {
+                    user: state.user,
+                    isAuthenticated: state.isAuthenticated,
+                    selectedRole: state.selectedRole,
+                    selectedSubrole: state.selectedSubrole,
+                    voiceGender: state.voiceGender,
+                    selectedModel: state.selectedModel,
+                };
+                localStorage.setItem('marmelad_state', JSON.stringify(data));
+            } catch (e) { console.warn('Save state error', e); }
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem('marmelad_state');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    Object.assign(state, data);
+                    return true;
+                }
+            } catch (e) { console.warn('Load state error', e); }
+            return false;
+        }
+
+        function getUsers() {
+            try {
+                return JSON.parse(localStorage.getItem('marmelad_users')) || {};
+            } catch { return {}; }
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem('marmelad_users', JSON.stringify(users));
+        }
+
+        function getRolePrompt() {
+            if (!state.selectedRole) return '';
+            const role = ROLES_DATA.find(r => r.id === state.selectedRole);
+            if (!role) return '';
+            let subName = '';
+            if (state.selectedSubrole) {
+                const sub = role.subroles.find(s => s.id === state.selectedSubrole);
+                if (sub) subName = sub.name;
+            }
+            return `Ты — персонаж с ролью "${role.name}" (подроль: ${subName || 'не выбрана'}). Твой стиль общения и тон должны соответствовать этой роли.${role.name === 'Матершинник' ? ' Ты ругаешься матом, используешь нецензурную лексику, агрессивен, но при этом отвечаешь по делу.' : ''}${role.name === 'Хейтер' ? ' Ты критикуешь всё подряд, язвительно и саркастично.' : ''}${role.name === 'Обычный' ? ' Ты ведёшь себя нейтрально и дружелюбно.' : ''}`;
+        }
+
+        // ================================================================
+        //  DOM REFS
+        // ================================================================
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => document.querySelectorAll(s);
+
+        const dom = {
+            rolesGrid: $('#rolesGrid'),
+            subrolesGrid: $('#subrolesGrid'),
+            selectedRoleValue: $('#selectedRoleValue'),
+            selectedSubroleValue: $('#selectedSubroleValue'),
+            selectedSubroleLabel: $('#selectedSubroleLabel'),
+            doneRoleBtn: $('#doneRoleBtn'),
+
+            registerModal: $('#registerModal'),
+            modalClose: $('#modalClose'),
+            registerForm: $('#registerForm'),
+            loginForm: $('#loginForm'),
+            loginToggle: $('#loginToggle'),
+            registerToggle: $('#registerToggle'),
+            formStatus: $('#formStatus'),
+            loginStatus: $('#loginStatus'),
+            modalSubtext: $('#modalSubtext'),
+
+            accountDropdown: $('#accountDropdown'),
+            accountBtn: $('#accountBtn'),
+            accountMenu: $('#accountMenu'),
+            accAvatar: $('#accAvatar'),
+            accName: $('#accName'),
+            accMenuName: $('#accMenuName'),
+            accMenuEmail: $('#accMenuEmail'),
+            accRegisterBtn: $('#accRegisterBtn'),
+            accProfileBtn: $('#accProfileBtn'),
+            accLogoutBtn: $('#accLogoutBtn'),
+
+            apiDot: $('#apiDot'),
+            apiStatusText: $('#apiStatusText'),
+
+            tabBtns: $$('.tab-btn'),
+            tabContents: {
+                video: $('#tabVideo'),
+                photo: $('#tabPhoto'),
+                voice: $('#tabVoice'),
+                chat: $('#tabChat'),
+                roles: $('#tabRoles'),
+            },
+
+            videoPrompt: $('#videoPrompt'),
+            videoDuration: $('#videoDuration'),
+            videoStyle: $('#videoStyle'),
+            generateVideoBtn: $('#generateVideoBtn'),
+            videoResult: $('#videoResult'),
+
+            photoPrompt: $('#photoPrompt'),
+            photoResolution: $('#photoResolution'),
+            photoStyle: $('#photoStyle'),
+            generatePhotoBtn: $('#generatePhotoBtn'),
+            photoResult: $('#photoResult'),
+
+            voiceText: $('#voiceText'),
+            voiceEmotion: $('#voiceEmotion'),
+            voiceSpeed: $('#voiceSpeed'),
+            generateVoiceBtn: $('#generateVoiceBtn'),
+            voiceResult: $('#voiceResult'),
+            genderBtns: $$('.gender-btn'),
+
+            chatMessages: $('#chatMessages'),
+            chatInput: $('#chatInput'),
+            chatSendBtn: $('#chatSendBtn'),
+            fileInput: $('#fileInput'),
+            fullscreenChatBtn: $('#fullscreenChatBtn'),
+
+            modelSelect: $('#modelSelect'),
+
+            // fullscreen
+            fsOverlay: $('#fullscreenChat'),
+            fsMessages: $('#fsMessages'),
+            fsInput: $('#fsChatInput'),
+            fsSendBtn: $('#fsSendBtn'),
+            fsFileInput: $('#fsFileInput'),
+            fsCloseBtn: $('#fsCloseBtn'),
+            fsDownloadBtn: $('#fsDownloadBtn'),
+        };
+
+        // ================================================================
+        //  TOAST
+        // ================================================================
+        function showToast(message, type = 'info') {
+            const container = $('#toastContainer');
+            const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+            <span class="toast-icon">${icons[type] || 'ℹ️'}</span>
+            <span class="toast-msg">${message}</span>
+          `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(40px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // ================================================================
+        //  API
+        // ================================================================
+        async function callOpenRouter(model, messages, extra = {}) {
+            const url = `${CONFIG.apiBase}/chat/completions`;
+            const body = {
+                model: model,
+                messages: messages,
+                ...extra,
+            };
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${CONFIG.apiKey}`,
+                    'Content-Type': 'application/json',
+                    'HTTP-Referer': window.location.href,
+                    'X-Title': 'MARMELAD',
+                },
+                body: JSON.stringify(body),
+            });
+            if (!resp.ok) {
+                const errText = await resp.text();
+                throw new Error(`OpenRouter error ${resp.status}: ${errText}`);
+            }
+            return await resp.json();
+        }
+
+        async function generateImage(prompt, resolution) {
+            const url = `${CONFIG.apiBase}/generation`;
+            const [w, h] = resolution.split('x').map(Number);
+            const body = {
+                model: 'stability-ai/stable-diffusion-3.5-large',
+                prompt: prompt,
+                width: w,
+                height: h,
+            };
+            const resp = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${CONFIG.apiKey}`,
+                    'Content-Type': 'application/json',
+                    'HTTP-Referer': window.location.href,
+                    'X-Title': 'MARMELAD',
+                },
+                body: JSON.stringify(body),
+            });
+            if (!resp.ok) {
+                const errText = await resp.text();
+                throw new Error(`Generation error ${resp.status}: ${errText}`);
+            }
+            const data = await resp.json();
+            if (data.images && data.images.length > 0) {
+                return data.images[0];
+            } else if (data.data && data.data.length > 0 && data.data[0].url) {
+                return data.data[0].url;
+            } else {
+                throw new Error('No image in response');
+            }
+        }
+
+        // ================================================================
+        //  API STATUS
+        // ================================================================
+        async function checkApiStatus() {
+            const dot = dom.apiDot;
+            const text = dom.apiStatusText;
+            try {
+                const resp = await fetch(`${CONFIG.apiBase}/models`, {
+                    headers: { 'Authorization': `Bearer ${CONFIG.apiKey}` },
+                });
+                if (resp.ok) {
+                    dot.className = 'dot';
+                    text.textContent = 'API: Онлайн';
+                } else {
+                    throw new Error('API error');
+                }
+            } catch (e) {
+                dot.className = 'dot error';
+                text.textContent = 'API: Офлайн (симуляция)';
+                console.warn('API check failed, using simulation', e);
+            }
+        }
+
+        // ================================================================
+        //  ROLES
+        // ================================================================
+        function renderRoles() {
+            const grid = dom.rolesGrid;
+            grid.innerHTML = '';
+            ROLES_DATA.forEach(role => {
+                const card = document.createElement('div');
+                card.className = `role-card${state.selectedRole === role.id ? ' active' : ''}`;
+                card.innerHTML = `
+              <span class="role-icon">${role.icon}</span>
+              <div class="role-name">${role.name}</div>
+              <div class="role-count">${role.subroles.length} подролей</div>
+            `;
+                card.dataset.roleId = role.id;
+                card.addEventListener('click', () => selectRole(role.id));
+                grid.appendChild(card);
+            });
+            if (state.selectedRole) {
+                const role = ROLES_DATA.find(r => r.id === state.selectedRole);
+                if (role) renderSubroles(role.subroles);
+            } else {
+                dom.subrolesGrid.innerHTML = '';
+            }
+            updateDoneButton();
+        }
+
+        function selectRole(roleId) {
+            const role = ROLES_DATA.find(r => r.id === roleId);
+            if (!role) return;
+            state.selectedRole = roleId;
+            state.selectedSubrole = null;
+            document.querySelectorAll('.role-card').forEach(el => {
+                el.classList.toggle('active', el.dataset.roleId === roleId);
+            });
+            dom.selectedRoleValue.textContent = role.icon + ' ' + role.name;
+            dom.selectedSubroleValue.textContent = '';
+            dom.selectedSubroleLabel.style.display = 'none';
+            dom.selectedSubroleValue.style.display = 'none';
+            renderSubroles(role.subroles);
+            updateDoneButton();
+            saveStateToStorage();
+            showToast(`Выбрана роль: ${role.name}`, 'info');
+        }
+
+        function renderSubroles(subroles) {
+            const grid = dom.subrolesGrid;
+            grid.innerHTML = '';
+            subroles.forEach(sr => {
+                const chip = document.createElement('div');
+                chip.className = `subrole-chip${state.selectedSubrole === sr.id ? ' active' : ''}`;
+                chip.innerHTML = `
+              <span class="sub-icon">${sr.icon}</span>
+              ${sr.name}
+            `;
+                chip.dataset.subId = sr.id;
+                chip.addEventListener('click', () => selectSubrole(sr.id));
+                grid.appendChild(chip);
+            });
+        }
+
+        function selectSubrole(subId) {
+            const role = ROLES_DATA.find(r => r.id === state.selectedRole);
+            if (!role) return;
+            const sub = role.subroles.find(s => s.id === subId);
+            if (!sub) return;
+            document.querySelectorAll('.subrole-chip').forEach(el => {
+                el.classList.toggle('active', el.dataset.subId === subId);
+            });
+            state.selectedSubrole = subId;
+            dom.selectedSubroleLabel.style.display = 'inline';
+            dom.selectedSubroleValue.style.display = 'inline';
+            dom.selectedSubroleValue.textContent = sub.icon + ' ' + sub.name;
+            updateDoneButton();
+            saveStateToStorage();
+            showToast(`Подроль: ${sub.name} (${role.name})`, 'success');
+        }
+
+        function updateDoneButton() {
+            const btn = dom.doneRoleBtn;
+            if (state.selectedRole && state.selectedSubrole) {
+                btn.disabled = false;
+                btn.textContent = '✅ Готово';
+            } else {
+                btn.disabled = true;
+                btn.textContent = state.selectedRole ? '✅ Выберите подроль' : '✅ Выберите роль';
+            }
+        }
+
+        function onDoneRole() {
+            if (!state.selectedRole || !state.selectedSubrole) return;
+            const role = ROLES_DATA.find(r => r.id === state.selectedRole);
+            const sub = role?.subroles.find(s => s.id === state.selectedSubrole);
+            showToast(`🎯 Персонаж: ${role?.name} → ${sub?.name}`, 'success');
+            dom.doneRoleBtn.textContent = '✅ Готово!';
+            saveStateToStorage();
+            setTimeout(() => {
+                dom.doneRoleBtn.textContent = '✅ Готово';
+            }, 1500);
+        }
+
+        // ================================================================
+        //  AUTH
+        // ================================================================
+        function updateAuthUI() {
+            if (state.isAuthenticated && state.user) {
+                dom.accName.textContent = state.user.username;
+                dom.accAvatar.textContent = state.user.username.charAt(0).toUpperCase();
+                dom.accMenuName.textContent = state.user.username;
+                dom.accMenuEmail.textContent = state.user.email || 'user@marmelad.net';
+                dom.accRegisterBtn.textContent = '👤 Профиль';
+                dom.accRegisterBtn.onclick = () => showToast('👤 Профиль пользователя', 'info');
+                dom.accProfileBtn.style.display = 'flex';
+                dom.accLogoutBtn.style.display = 'flex';
+            } else {
+                dom.accName.textContent = 'Аккаунт';
+                dom.accAvatar.textContent = 'M';
+                dom.accMenuName.textContent = 'Гость';
+                dom.accMenuEmail.textContent = 'не авторизован';
+                dom.accRegisterBtn.textContent = '📝 Регистрация';
+                dom.accRegisterBtn.onclick = () => openRegisterModal();
+                dom.accProfileBtn.style.display = 'none';
+                dom.accLogoutBtn.style.display = 'none';
+            }
+            saveStateToStorage();
+        }
+
+        function openRegisterModal() {
+            dom.registerModal.classList.add('active');
+            dom.registerForm.style.display = 'block';
+            dom.loginForm.style.display = 'none';
+            dom.formStatus.className = 'form-status';
+            dom.formStatus.textContent = '';
+            dom.loginStatus.className = 'form-status';
+            dom.loginStatus.textContent = '';
+            dom.modalSubtext.textContent = 'Создайте аккаунт, чтобы получить доступ ко всем функциям';
+        }
+
+        function closeRegisterModal() {
+            dom.registerModal.classList.remove('active');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = $('#regUsername').value.trim();
+            const email = $('#regEmail').value.trim();
+            const password = $('#regPassword').value;
+            if (!username || !email || password.length < 4) {
+                dom.formStatus.className = 'form-status error';
+                dom.formStatus.textContent = '⚠️ Заполните все поля (пароль ≥ 4 символов)';
+                return;
+            }
+            const users = getUsers();
+            if (users[username]) {
+                dom.formStatus.className = 'form-status error';
+                dom.formStatus.textContent = '⚠️ Пользователь уже существует';
+                return;
+            }
+            users[username] = { username, email, password };
+            saveUsers(users);
+            dom.formStatus.className = 'form-status';
+            dom.formStatus.textContent = '⏳ Регистрация...';
+            setTimeout(() => {
+                state.user = { username, email };
+                state.isAuthenticated = true;
+                updateAuthUI();
+                closeRegisterModal();
+                showToast(`✅ Добро пожаловать, ${username}!`, 'success');
+                dom.formStatus.className = 'form-status';
+                dom.formStatus.textContent = '';
+                $('#regUsername').value = '';
+                $('#regEmail').value = '';
+                $('#regPassword').value = '';
+                saveStateToStorage();
+            }, 700);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = $('#loginUsername').value.trim();
+            const password = $('#loginPassword').value;
+            if (!username || !password) {
+                dom.loginStatus.className = 'form-status error';
+                dom.loginStatus.textContent = '⚠️ Введите имя и пароль';
+                return;
+            }
+            const users = getUsers();
+            if (!users[username] || users[username].password !== password) {
+                dom.loginStatus.className = 'form-status error';
+                dom.loginStatus.textContent = '⚠️ Неверное имя или пароль';
+                return;
+            }
+            dom.loginStatus.className = 'form-status';
+            dom.loginStatus.textContent = '⏳ Вход...';
+            setTimeout(() => {
+                state.user = { username, email: users[username].email };
+                state.isAuthenticated = true;
+                updateAuthUI();
+                closeRegisterModal();
+                showToast(`👋 С возвращением, ${username}!`, 'success');
+                dom.loginStatus.className = 'form-status';
+                dom.loginStatus.textContent = '';
+                $('#loginUsername').value = '';
+                $('#loginPassword').value = '';
+                saveStateToStorage();
+            }, 600);
+        }
+
+        function logout() {
+            state.isAuthenticated = false;
+            state.user = null;
+            updateAuthUI();
+            showToast('Вы вышли из аккаунта', 'info');
+            dom.accountDropdown.classList.remove('open');
+            saveStateToStorage();
+        }
+
+        // ================================================================
+        //  CHAT FUNCTIONS (общие для основного и полноэкранного)
+        // ================================================================
+        async function sendMessageToAI(text, attachments, targetMessages, targetInput, targetFileInput) {
+            if (!text && (!attachments || attachments.length === 0)) {
+                showToast('⚠️ Введите сообщение или прикрепите файл', 'error');
+                return;
+            }
+            if (!state.isAuthenticated) {
+                showToast('⚠️ Сначала войдите в аккаунт', 'error');
+                return;
+            }
+
+            let userMsg = text || '📎 Файлы:';
+            if (attachments && attachments.length > 0) {
+                userMsg += '\n' + attachments.map(f => `📎 ${f.name}`).join('\n');
+            }
+            addChatMessage(targetMessages, 'user', userMsg, attachments);
+
+            if (targetInput) targetInput.value = '';
+            if (targetFileInput) targetFileInput.value = '';
+
+            try {
+                const model = dom.modelSelect.value;
+                const rolePrompt = getRolePrompt();
+                const systemMsg = `Ты — полезный ИИ-ассистент MARMELAD. ${rolePrompt} Отвечай кратко, но информативно, в соответствии со своей ролью. Если пользователь прикрепил файлы, опиши их содержимое (если это изображение — опиши, если документ — кратко проанализируй).`;
+
+                const msgs = [
+                    { role: 'system', content: systemMsg },
+                    ...state.chatHistory.slice(-10).map(m => ({ role: m.role, content: m.content })),
+                ];
+                let userContent = text || 'Прикреплены файлы:';
+                if (attachments && attachments.length > 0) {
+                    userContent += '\nФайлы: ' + attachments.map(f => f.name + ' (' + f.type + ')').join(', ');
+                }
+                msgs.push({ role: 'user', content: userContent });
+
+                const result = await callOpenRouter(model, msgs, { max_tokens: 500 });
+                const reply = result.choices?.[0]?.message?.content || 'Извините, не удалось сгенерировать ответ.';
+
+                addChatMessage(targetMessages, 'assistant', reply);
+            } catch (e) {
+                addChatMessage(targetMessages, 'assistant', `❌ Ошибка: ${e.message}`);
+                showToast('❌ Ошибка чата', 'error');
+            }
+        }
+
+        function addChatMessage(container, role, content, attachments = null) {
+            const msg = document.createElement('div');
+            msg.className = `chat-message ${role}`;
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+            let html = '';
+            if (attachments) {
+                html += '<div class="file-attachment">';
+                attachments.forEach(f => {
+                    if (f.type.startsWith('image/')) {
+                        html += `<img src="${f.data}" style="max-width: 200px; max-height: 200px; border-radius: 4px; margin: 4px 0;" /><br>`;
+                    } else {
+                        html += `📎 <a href="${f.data}" download="${f.name}">${f.name}</a> (${f.type})<br>`;
+                    }
+                });
+                html += '</div>';
+            }
+            // Экранируем содержимое для безопасности (но оставляем теги, которые мы сами вставили)
+            const contentText = content ? content.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
+            html += contentText ? contentText : '';
+            html += `<span class="msg-time">${time}</span>`;
+
+            // Кнопки копирования и скачивания (только если есть текст)
+            const actionsHtml = `<div class="msg-actions">
+            <button class="copy-msg" title="Копировать текст">📋</button>
+            ${attachments && attachments.some(f => f.type.startsWith('image/')) ? `<button class="download-img" title="Скачать изображение">⬇️</button>` : ''}
+          </div>`;
+            html = actionsHtml + html;
+
+            msg.innerHTML = html;
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+
+            // Обработчики для кнопок
+            const copyBtn = msg.querySelector('.copy-msg');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    const textContent = content || '';
+                    navigator.clipboard.writeText(textContent).then(() => {
+                        showToast('📋 Текст скопирован!', 'success');
+                    }).catch(() => {
+                        // fallback
+                        const textarea = document.createElement('textarea');
+                        textarea.value = textContent;
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        showToast('📋 Текст скопирован!', 'success');
+                    });
+                });
+            }
+
+            const downloadImgBtn = msg.querySelector('.download-img');
+            if (downloadImgBtn && attachments) {
+                downloadImgBtn.addEventListener('click', () => {
+                    const imgData = attachments.find(f => f.type.startsWith('image/'));
+                    if (imgData) {
+                        const link = document.createElement('a');
+                        link.href = imgData.data;
+                        link.download = imgData.name || 'image.png';
+                        link.click();
+                        showToast('⬇️ Изображение скачано!', 'success');
+                    }
+                });
+            }
+
+            // Сохраняем в историю
+            state.chatHistory.push({ role, content: content || (attachments ? '[Файлы]' : '') });
+            if (state.chatHistory.length > 50) state.chatHistory.shift();
+        }
+
+        // ================================================================
+        //  FULLSCREEN CHAT
+        // ================================================================
+        function openFullscreenChat() {
+            dom.fsOverlay.classList.add('active');
+            // Копируем сообщения из основного чата
+            dom.fsMessages.innerHTML = '';
+            const mainMessages = dom.chatMessages.querySelectorAll('.chat-message');
+            mainMessages.forEach(el => {
+                const clone = el.cloneNode(true);
+                dom.fsMessages.appendChild(clone);
+            });
+            dom.fsMessages.scrollTop = dom.fsMessages.scrollHeight;
+            // Фокус на ввод
+            dom.fsInput.focus();
+        }
+
+        function closeFullscreenChat() {
+            dom.fsOverlay.classList.remove('active');
+        }
+
+        async function fsSendMessage() {
+            const text = dom.fsInput.value.trim();
+            const files = dom.fsFileInput.files;
+            let attachments = [];
+            if (files.length > 0) {
+                for (let file of files) {
+                    const reader = new FileReader();
+                    const fileData = await new Promise((resolve) => {
+                        reader.onload = () => resolve(reader.result);
+                        reader.readAsDataURL(file);
+                    });
+                    attachments.push({
+                        name: file.name,
+                        type: file.type,
+                        data: fileData,
+                    });
+                }
+            }
+            await sendMessageToAI(text, attachments, dom.fsMessages, dom.fsInput, dom.fsFileInput);
+            // Синхронизация с основным чатом
+            syncMainChatFromFullscreen();
+        }
+
+        function syncMainChatFromFullscreen() {
+            dom.chatMessages.innerHTML = '';
+            const fsMsgs = dom.fsMessages.querySelectorAll('.chat-message');
+            fsMsgs.forEach(el => {
+                const clone = el.cloneNode(true);
+                dom.chatMessages.appendChild(clone);
+            });
+            dom.chatMessages.scrollTop = dom.chatMessages.scrollHeight;
+        }
+
+        // ================================================================
+        //  DOWNLOAD ALL (fullscreen)
+        // ================================================================
+        function downloadAllChat() {
+            const messages = dom.fsMessages.querySelectorAll('.chat-message');
+            if (messages.length === 0) {
+                showToast('Нет сообщений для скачивания', 'error');
+                return;
+            }
+            let text = '=== MARMELAD Чат ===\n';
+            text += `Дата: ${new Date().toLocaleString()}\n`;
+            text += `Пользователь: ${state.user ? state.user.username : 'Гость'}\n`;
+            text += `Роль: ${state.selectedRole ? ROLES_DATA.find(r => r.id === state.selectedRole)?.name : 'не выбрана'}\n`;
+            text += `Модель: ${dom.modelSelect.options[dom.modelSelect.selectedIndex].text}\n`;
+            text += '='.repeat(40) + '\n\n';
+
+            messages.forEach(msg => {
+                const role = msg.classList.contains('user') ? '👤 Пользователь' : '🤖 Ассистент';
+                const content = msg.textContent.replace(/📋|⬇️|\d{2}:\d{2}/g, '').trim();
+                const time = msg.querySelector('.msg-time')?.textContent || '';
+                text += `[${time}] ${role}:\n${content}\n\n`;
+            });
+
+            // Скачиваем как .txt
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `chat_${new Date().toISOString().slice(0,10)}.txt`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+            showToast('📥 Чат скачан в формате .txt', 'success');
+        }
+
+        // ================================================================
+        //  GENERATION: VIDEO
+        // ================================================================
+        async function generateVideo() {
+            const prompt = dom.videoPrompt.value.trim();
+            if (!prompt) { showToast('⚠️ Введите описание видео', 'error'); return; }
+            if (!state.isAuthenticated) { showToast('⚠️ Сначала войдите в аккаунт', 'error'); return; }
+            dom.generateVideoBtn.disabled = true;
+            dom.generateVideoBtn.textContent = '⏳ Генерация...';
+            dom.videoResult.innerHTML =
+            `<div class="loading-spinner"></div><span style="color:var(--text-muted);">Создание видео...</span>`;
+            try {
+                const model = dom.modelSelect.value;
+                const rolePrompt = getRolePrompt();
+                const systemMsg = `Ты — ассистент по генерации видео. ${rolePrompt} Опиши короткий видеоролик (10-15 секунд) по запросу пользователя. Ответ должен быть детальным и визуальным, с учётом твоей роли.`;
+                const msgs = [
+                    { role: 'system', content: systemMsg },
+                    { role: 'user', content: `Сгенерируй описание видео для: ${prompt}. Стиль: ${dom.videoStyle.value}. Длительность: ${dom.videoDuration.value} сек.` }
+                ];
+                const result = await callOpenRouter(model, msgs, { max_tokens: 300 });
+                const description = result.choices?.[0]?.message?.content || 'Видео сгенерировано успешно!';
+
+                dom.videoResult.innerHTML = `
+              <div class="video-container">
+                <canvas id="videoCanvas" width="640" height="360" style="max-width:100%; border-radius:8px; border:1px solid var(--border-color);"></canvas>
+                <div style="margin-top:10px; font-size:13px; color:var(--text-muted);">
+                  🎬 Анимация: «${prompt.substring(0, 50)}${prompt.length > 50 ? '…' : ''}»
+                </div>
+                <button class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="this.textContent='✅ Скачано (демо)'">📥 Скачать видео</button>
+                <div style="margin-top:8px; padding:10px; background:var(--bg-primary); border-radius:6px; font-size:13px; color:var(--text-secondary); text-align:left; max-height:120px; overflow-y:auto;">
+                  ${description}
+                </div>
+              </div>
+            `;
+                const canvas = document.getElementById('videoCanvas');
+                const ctx = canvas.getContext('2d');
+                let frame = 0;
+                const total = parseInt(dom.videoDuration.value) * 30;
+
+                function draw() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                    const colors = ['#e63946', '#f4a261', '#4cc9f0', '#7b2cbf', '#2ed573', '#ff6b6b'];
+                    const c1 = colors[Math.floor(Math.random() * colors.length)];
+                    const c2 = colors[Math.floor(Math.random() * colors.length)];
+                    grad.addColorStop(0, c1);
+                    grad.addColorStop(1, c2);
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    const t = frame / total;
+                    const x = 100 + 440 * (0.5 + 0.5 * Math.sin(t * 3));
+                    const y = 180 + 120 * Math.sin(t * 2.5);
+                    ctx.fillStyle = '#fff';
+                    ctx.shadowColor = 'rgba(255,255,255,0.5)';
+                    ctx.shadowBlur = 20;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 40 + 20 * Math.sin(t * 4), 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.shadowBlur = 10;
+                    ctx.font = 'bold 24px sans-serif';
+                    ctx.fillStyle = '#fff';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    const displayText = prompt.length > 30 ? prompt.substring(0, 30) + '…' : prompt;
+                    ctx.fillText(displayText, canvas.width / 2, 50);
+
+                    ctx.font = '16px sans-serif';
+                    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                    ctx.fillText(`⏱ ${Math.floor(frame / 30)}с / ${parseInt(dom.videoDuration.value)}с`, canvas.width / 2, canvas
+                        .height - 30);
+
+                    frame++;
+                    if (frame < total) {
+                        requestAnimationFrame(draw);
+                    } else {
+                        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                        ctx.fillRect(0, canvas.height / 2 - 30, canvas.width, 60);
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 28px sans-serif';
+                        ctx.fillText('✅ Видео готово', canvas.width / 2, canvas.height / 2 + 10);
+                    }
+                }
+                draw();
+                showToast('🎬 Видео сгенерировано!', 'success');
+            } catch (e) {
+                dom.videoResult.innerHTML = `<span style="color:var(--accent-red);">❌ Ошибка: ${e.message}</span>`;
+                showToast('❌ Ошибка генерации видео', 'error');
+            } finally {
+                dom.generateVideoBtn.disabled = false;
+                dom.generateVideoBtn.textContent = '🎬 Сгенерировать видео';
+            }
+        }
+
+        // ================================================================
+        //  GENERATION: PHOTO
+        // ================================================================
+        async function generatePhoto() {
+            const prompt = dom.photoPrompt.value.trim();
+            if (!prompt) { showToast('⚠️ Введите описание фото', 'error'); return; }
+            if (!state.isAuthenticated) { showToast('⚠️ Сначала войдите в аккаунт', 'error'); return; }
+            dom.generatePhotoBtn.disabled = true;
+            dom.generatePhotoBtn.textContent = '⏳ Генерация...';
+            dom.photoResult.innerHTML =
+            `<div class="loading-spinner"></div><span style="color:var(--text-muted);">Создание фото...</span>`;
+            try {
+                const rolePrompt = getRolePrompt();
+                const fullPrompt = `${prompt}, стиль: ${dom.photoStyle.value}. ${rolePrompt}`;
+                const res = await generateImage(fullPrompt, dom.photoResolution.value);
+                dom.photoResult.innerHTML = `
+              <div style="width:100%; text-align:center;">
+                <div style="background:var(--bg-card); border-radius:8px; padding:16px; border:1px solid var(--border-color);">
+                  <img src="${res}" alt="Generated" style="max-width:100%; max-height:380px; border-radius:6px; border:1px solid var(--border-color);" />
+                  <div style="margin-top:10px; font-size:13px; color:var(--text-muted);">
+                    «${prompt.substring(0, 50)}${prompt.length > 50 ? '…' : ''}»
+                  </div>
+                  <button class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="this.textContent='✅ Скачано (демо)'">📥 Скачать фото</button>
+                </div>
+              </div>
+            `;
+                showToast('🖼️ Фото успешно сгенерировано!', 'success');
+            } catch (e) {
+                console.warn('API фото не работает, используем Canvas', e);
+                const canvas = document.createElement('canvas');
+                const [w, h] = dom.photoResolution.value.split('x').map(Number);
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                const grad = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.max(w, h) / 1.5);
+                const colors = ['#e63946', '#f4a261', '#4cc9f0', '#7b2cbf', '#2ed573', '#ff6b6b'];
+                const c1 = colors[Math.floor(Math.random() * colors.length)];
+                const c2 = colors[Math.floor(Math.random() * colors.length)];
+                grad.addColorStop(0, c1);
+                grad.addColorStop(1, c2);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+                for (let i = 0; i < 30; i++) {
+                    ctx.beginPath();
+                    ctx.arc(Math.random() * w, Math.random() * h, 10 + Math.random() * 60, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255,255,255,${0.1 + Math.random() * 0.3})`;
+                    ctx.fill();
+                }
+                ctx.fillStyle = '#fff';
+                ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                ctx.shadowBlur = 15;
+                ctx.font = `bold ${Math.min(w, h) * 0.06}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const lines = prompt.split('\n');
+                const lineHeight = Math.min(w, h) * 0.08;
+                const totalHeight = lines.length * lineHeight;
+                lines.forEach((line, i) => {
+                    const y = (h - totalHeight) / 2 + i * lineHeight + lineHeight / 2;
+                    ctx.fillText(line, w / 2, y);
+                });
+
+                dom.photoResult.innerHTML = `
+              <div style="width:100%; text-align:center;">
+                <div style="background:var(--bg-card); border-radius:8px; padding:16px; border:1px solid var(--border-color);">
+                  <img src="${canvas.toDataURL('image/png')}" alt="Generated" style="max-width:100%; max-height:380px; border-radius:6px; border:1px solid var(--border-color);" />
+                  <div style="margin-top:10px; font-size:13px; color:var(--text-muted);">
+                    🎨 Сгенерировано на Canvas (API временно недоступен)
+                  </div>
+                  <button class="btn btn-sm btn-outline" style="margin-top:10px;" onclick="this.textContent='✅ Скачано (демо)'">📥 Скачать фото</button>
+                </div>
+              </div>
+            `;
+                showToast('🖼️ Фото сгенерировано (Canvas)', 'info');
+            } finally {
+                dom.generatePhotoBtn.disabled = false;
+                dom.generatePhotoBtn.textContent = '🖼️ Сгенерировать фото';
+            }
+        }
+
+        // ================================================================
+        //  GENERATION: VOICE
+        // ================================================================
+        async function generateVoice() {
+            const text = dom.voiceText.value.trim();
+            if (!text) { showToast('⚠️ Введите текст для озвучки', 'error'); return; }
+            if (!state.isAuthenticated) { showToast('⚠️ Сначала войдите в аккаунт', 'error'); return; }
+            dom.generateVoiceBtn.disabled = true;
+            dom.generateVoiceBtn.textContent = '⏳ Генерация...';
+            dom.voiceResult.innerHTML =
+            `<div class="loading-spinner"></div><span style="color:var(--text-muted);">Создание аудио...</span>`;
+            try {
+                const gender = state.voiceGender;
+                const emotion = dom.voiceEmotion.value;
+                const speed = dom.voiceSpeed.value;
+                const model = dom.modelSelect.value;
+                const rolePrompt = getRolePrompt();
+                const msgs = [
+                    { role: 'system', content: `Ты — актёр озвучивания. ${rolePrompt} Перепиши текст с эмоцией "${emotion}" для ${gender === 'male' ? 'мужского' : 'женского'} голоса. Добавь интонации и сохрани роль.` },
+                    { role: 'user', content: text }
+                ];
+                const result = await callOpenRouter(model, msgs, { max_tokens: 300 });
+                const voiced = result.choices?.[0]?.message?.content || text;
+
+                const genderLabel = gender === 'male' ? 'Мужской' : 'Женский';
+                const emoji = gender === 'male' ? '🧑' : '👩';
+
+                dom.voiceResult.innerHTML = `
+              <div style="width:100%;">
+                <div style="background:var(--bg-card); border-radius:8px; padding:20px; border:1px solid var(--border-color);">
+                  <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+                    <span style="font-size:32px;">${emoji}</span>
+                    <div>
+                      <div style="font-weight:600; color:var(--accent-gold);">✅ Голос сгенерирован!</div>
+                      <div style="font-size:12px; color:var(--text-muted);">
+                        ${genderLabel} • Эмоция: ${emotion} • Скорость: ${speed}
+                      </div>
+                    </div>
+                  </div>
+                  <div style="background:var(--bg-primary); border-radius:6px; padding:10px; font-size:14px; color:var(--text-secondary); margin-bottom:10px; max-height:100px; overflow-y:auto;">
+                    "${voiced.substring(0, 120)}${voiced.length > 120 ? '…' : ''}"
+                  </div>
+                  <audio controls style="width:100%;">
+                    <source src="#" type="audio/mpeg">
+                    Ваш браузер не поддерживает аудио
+                  </audio>
+                  <div style="margin-top:8px; font-size:12px; color:var(--text-muted);">
+                    ⚡ В реальном режиме здесь будет аудио-файл
+                  </div>
+                  <button class="btn btn-sm btn-outline" style="margin-top:8px;" onclick="this.textContent='✅ Скачано (демо)'">📥 Скачать аудио</button>
+                </div>
+              </div>
+            `;
+                showToast('🎙️ Голосовое сообщение готово!', 'success');
+            } catch (e) {
+                dom.voiceResult.innerHTML = `<span style="color:var(--accent-red);">❌ Ошибка: ${e.message}</span>`;
+                showToast('❌ Ошибка генерации голоса', 'error');
+            } finally {
+                dom.generateVoiceBtn.disabled = false;
+                dom.generateVoiceBtn.textContent = '🎙️ Сгенерировать голос';
+            }
+        }
+
+        // ================================================================
+        //  TABS, GENDER, MODEL
+        // ================================================================
+        function switchTab(tabId) {
+            dom.tabBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+            Object.keys(dom.tabContents).forEach(key => {
+                dom.tabContents[key].classList.toggle('active', key === tabId);
+            });
+        }
+
+        function setGender(gender) {
+            state.voiceGender = gender;
+            dom.genderBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.gender === gender);
+            });
+            saveStateToStorage();
+        }
+
+        // ================================================================
+        //  INIT
+        // ================================================================
+        function init() {
+            const loaded = loadStateFromStorage();
+            if (loaded) {
+                if (state.selectedRole) {
+                    const role = ROLES_DATA.find(r => r.id === state.selectedRole);
+                    if (role) {
+                        dom.selectedRoleValue.textContent = role.icon + ' ' + role.name;
+                        if (state.selectedSubrole) {
+                            const sub = role.subroles.find(s => s.id === state.selectedSubrole);
+                            if (sub) {
+                                dom.selectedSubroleLabel.style.display = 'inline';
+                                dom.selectedSubroleValue.style.display = 'inline';
+                                dom.selectedSubroleValue.textContent = sub.icon + ' ' + sub.name;
+                            }
+                        }
+                    }
+                }
+                dom.modelSelect.value = state.selectedModel || 'openai/gpt-3.5-turbo';
+                dom.genderBtns.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.gender === state.voiceGender);
+                });
+            }
+
+            renderRoles();
+            checkApiStatus();
+            updateAuthUI();
+
+            // ---- Events ----
+
+            dom.accountBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dom.accountDropdown.classList.toggle('open');
+            });
+            document.addEventListener('click', () => {
+                dom.accountDropdown.classList.remove('open');
+            });
+            dom.accountMenu.addEventListener('click', (e) => e.stopPropagation());
+
+            dom.accRegisterBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!state.isAuthenticated) {
+                    openRegisterModal();
+                } else {
+                    showToast('👤 Вы уже авторизованы', 'info');
+                }
+                dom.accountDropdown.classList.remove('open');
+            });
+            dom.accLogoutBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                logout();
+                dom.accountDropdown.classList.remove('open');
+            });
+
+            dom.modalClose.addEventListener('click', closeRegisterModal);
+            dom.registerModal.addEventListener('click', (e) => {
+                if (e.target === dom.registerModal) closeRegisterModal();
+            });
+
+            dom.registerForm.addEventListener('submit', handleRegister);
+            dom.loginForm.addEventListener('submit', handleLogin);
+            dom.loginToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                dom.registerForm.style.display = 'none';
+                dom.loginForm.style.display = 'block';
+                dom.formStatus.className = 'form-status';
+                dom.formStatus.textContent = '';
+                dom.loginStatus.className = 'form-status';
+                dom.loginStatus.textContent = '';
+                dom.modalSubtext.textContent = 'Войдите в свой аккаунт';
+            });
+            dom.registerToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                dom.registerForm.style.display = 'block';
+                dom.loginForm.style.display = 'none';
+                dom.formStatus.className = 'form-status';
+                dom.formStatus.textContent = '';
+                dom.loginStatus.className = 'form-status';
+                dom.loginStatus.textContent = '';
+                dom.modalSubtext.textContent = 'Создайте аккаунт, чтобы получить доступ ко всем функциям';
+            });
+
+            dom.doneRoleBtn.addEventListener('click', onDoneRole);
+
+            dom.tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            dom.genderBtns.forEach(btn => {
+                btn.addEventListener('click', () => setGender(btn.dataset.gender));
+            });
+
+            dom.generateVideoBtn.addEventListener('click', generateVideo);
+            dom.generatePhotoBtn.addEventListener('click', generatePhoto);
+            dom.generateVoiceBtn.addEventListener('click', generateVoice);
+
+            // === Chat (основной) ===
+            dom.chatSendBtn.addEventListener('click', async () => {
+                const text = dom.chatInput.value.trim();
+                const files = dom.fileInput.files;
+                let attachments = [];
+                if (files.length > 0) {
+                    for (let file of files) {
+                        const reader = new FileReader();
+                        const fileData = await new Promise((resolve) => {
+                            reader.onload = () => resolve(reader.result);
+                            reader.readAsDataURL(file);
+                        });
+                        attachments.push({
+                            name: file.name,
+                            type: file.type,
+                            data: fileData,
+                        });
+                    }
+                }
+                await sendMessageToAI(text, attachments, dom.chatMessages, dom.chatInput, dom.fileInput);
+            });
+            dom.chatInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') dom.chatSendBtn.click();
+            });
+            dom.fileInput.addEventListener('change', () => {
+                if (dom.fileInput.files.length > 0) {
+                    showToast(`📎 Выбрано ${dom.fileInput.files.length} файлов`, 'info');
+                }
+            });
+
+            // === Fullscreen Chat ===
+            dom.fullscreenChatBtn.addEventListener('click', openFullscreenChat);
+            dom.fsCloseBtn.addEventListener('click', closeFullscreenChat);
+            dom.fsSendBtn.addEventListener('click', fsSendMessage);
+            dom.fsInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') fsSendMessage();
+            });
+            dom.fsFileInput.addEventListener('change', () => {
+                if (dom.fsFileInput.files.length > 0) {
+                    showToast(`📎 Выбрано ${dom.fsFileInput.files.length} файлов`, 'info');
+                }
+            });
+            dom.fsDownloadBtn.addEventListener('click', downloadAllChat);
+
+            // Синхронизация: при отправке в полноэкранном режиме обновляем основной чат
+            // уже сделано внутри fsSendMessage
+
+            // Клавиша Escape для закрытия полноэкранного чата
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeFullscreenChat();
+                if (e.key === 'Escape') closeRegisterModal();
+            });
+
+            if (!state.selectedRole && ROLES_DATA.length > 0) {
+                selectRole(ROLES_DATA[0].id);
+            }
+
+            console.log('🔴 MARMELAD initialized');
+            console.log(`📦 ${ROLES_DATA.length} roles loaded`);
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+</body>
+</html>
